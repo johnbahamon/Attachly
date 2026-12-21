@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="normal">
+  <title>Attachly</title>
+  <link rel="stylesheet" href="../lib/pdfjs/web/pdf_viewer.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><path d="M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 5h1M10 8h1M10 11h1M10 14h1"/><path d="M9.5 16.5h2v2h-2z"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <header id="topbar">
+      <div class="tb-group tb-left">
+        <button id="btn-close" class="icon-btn" type="button" title="Cerrar (Esc)" aria-label="Cerrar">
+          <svg class="ic"><use href="#i-close"/></svg>
+        </button>
+        <svg class="ic title-icon"><use href="#i-zip"/></svg>
+        <div class="titles">
+          <div id="title" class="title">Attachly</div>
+          <div id="subtitle" class="subtitle"></div>
+        </div>
+      </div>
+
+      <div class="tb-group tb-center" id="zoom-group">
+        <button id="btn-zoom-out" class="icon-btn" type="button" title="Alejar (−)" aria-label="Alejar" disabled>
+          <svg class="ic"><use href="#i-minus"/></svg>
+        </button>
+        <select id="zoom-select" title="Zoom" aria-label="Zoom" disabled>
+          <option value="auto">Automático</option>
+          <option value="page-width">Ancho de página</option>
+          <option value="page-fit">Página completa</option>
+          <option value="0.5">50 %</option>
+          <option value="0.75">75 %</option>
+          <option value="1">100 %</option>
+          <option value="1.25">125 %</option>
+          <option value="1.5">150 %</option>
+          <option value="2">200 %</option>
+          <option value="3">300 %</option>
+          <option value="custom" id="zoom-custom" hidden></option>
+        </select>
+        <button id="btn-zoom-in" class="icon-btn" type="button" title="Acercar (+)" aria-label="Acercar" disabled>
+          <svg class="ic"><use href="#i-plus"/></svg>
+        </button>
+        <button id="btn-rotate" class="icon-btn" type="button" title="Girar" aria-label="Girar" disabled>
+          <svg class="ic"><use href="#i-rotate"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-group tb-right">
+        <button id="btn-download" class="tb-btn" type="button" title="Descargar PDF (Ctrl+S)" disabled>
+          <svg class="ic"><use href="#i-download"/></svg><span>Descargar</span>
+        </button>
+        <button id="btn-print" class="tb-btn" type="button" title="Imprimir (Ctrl+P)" disabled>
+          <svg class="ic"><use href="#i-print"/></svg><span>Imprimir</span>
+        </button>
+        <button id="btn-open" class="icon-btn" type="button" title="Abrir en una pestaña nueva" aria-label="Abrir en una pestaña nueva" disabled>
+          <svg class="ic"><use href="#i-open"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav id="filesbar" hidden aria-label="Archivos dentro del ZIP"></nav>
+
+    <main id="stage">
+      <div id="viewerContainer" tabindex="0">
+        <div id="viewer" class="pdfViewer"></div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div id="status-text">Cargando…</div>
+      </div>
+
+      <div id="message" class="message" hidden>
+        <svg class="ic message-icon"><use id="message-icon" href="#i-alert"/></svg>
+        <h2 id="message-title"></h2>
+        <p id="message-text"></p>
+        <p id="message-detail" class="detail"></p>
+        <div id="message-files" class="message-files"></div>
+        <div class="message-actions">
+          <button id="message-close" class="tb-btn solid" type="button">Cerrar</button>
+        </div>
+      </div>
+
+      <div id="pager" class="pager" hidden>Página <span id="page-num">1</span> de <span id="page-count">1</span></div>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </main>
+  </div>
+
+  <div id="pw-dialog" class="modal" hidden>
+    <form id="pw-form" class="modal-card" autocomplete="off">
+      <h2><svg class="ic"><use href="#i-lock"/></svg> PDF protegido</h2>
+      <p id="pw-text">Este PDF tiene contraseña. Escríbela para abrirlo.</p>
+      <input id="pw-input" type="password" aria-label="Contraseña del PDF" spellcheck="false">
+      <div class="modal-actions">
+        <button id="pw-cancel" type="button" class="tb-btn">Cancelar</button>
+        <button type="submit" class="tb-btn solid">Abrir</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="print-container" aria-hidden="true"></div>
+</body>
+</html>

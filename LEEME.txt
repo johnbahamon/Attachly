@@ -1,0 +1,47 @@
+ATTACHLY — versión 1.0.0
+========================
+Visor de PDF en ZIP para Gmail (extensión de Chrome)
+
+QUÉ HACE
+- En la lista de correos agrega un botón rojo «PDF» junto a cada adjunto .zip
+  (en la vista compacta aparece al inicio del resumen del correo).
+- Dentro de un correo agrega «Ver PDF» sobre la tarjeta del adjunto .zip.
+- En el visor de adjuntos de Gmail: al hacer clic en el PDF de la lista del ZIP,
+  o en el botón «Ver PDF del ZIP», se abre el PDF.
+- Permite descargar el PDF, imprimir, girar, hacer zoom y abrir el PDF en una
+  pestaña nueva. Si el ZIP trae varios PDF (o un ZIP dentro), se escoge cuál ver
+  en la barra «En el ZIP»; los demás archivos del ZIP se descargan desde ahí.
+- Teclas: Esc cierra · Ctrl+P imprime · Ctrl+S descarga · + / − zoom.
+
+PRIVACIDAD
+- El ZIP se descarga con tu sesión de Gmail y se abre en tu propio navegador.
+  No se envía a ningún servidor.
+- La extensión no pide permisos especiales: solo funciona en mail.google.com.
+
+INSTALACIÓN EN TU COMPUTADOR
+1. Descomprime este archivo. Queda una carpeta llamada «Attachly».
+   Guárdala en un lugar fijo (por ejemplo, Documentos): Chrome la usa mientras
+   la extensión esté instalada, así que no la borres ni la muevas.
+2. En Chrome escribe en la barra de direcciones: chrome://extensions
+3. Activa «Modo de desarrollador» (arriba a la derecha).
+4. Haz clic en «Cargar descomprimida» y elige la carpeta «Attachly».
+5. Recarga la pestaña de Gmail (F5).
+
+INSTALAR PARA TODA LA EMPRESA (GOOGLE WORKSPACE)
+1. En la Consola de administración de Google habilita la publicación privada:
+   Dispositivos › Chrome › Apps y extensiones › Usuarios y navegadores ›
+   Configuración adicional › Permisos de Chrome Web Store.
+2. Publica la extensión en la Chrome Web Store con visibilidad «Privada» para tu
+   dominio (requiere una cuenta de desarrollador de Chrome Web Store).
+3. En la misma sección de la Consola de administración, agrégala como
+   «Forzar instalación» para los usuarios que la necesiten.
+   Guía oficial: https://developer.chrome.com/docs/webstore/cws-enterprise
+
+LIMITACIONES
+- Solo archivos .zip (no .rar ni .7z). Los ZIP con contraseña no se abren aquí.
+- Funciona en Chrome de escritorio, no en la app de Gmail del celular.
+- Si Google cambia el diseño de Gmail, puede necesitar una actualización.
+
+CRÉDITOS
+- El PDF se muestra con pdf.js de Mozilla (licencia Apache 2.0), incluido en
+  lib/pdfjs junto con su licencia.

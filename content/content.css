@@ -1,0 +1,152 @@
+/* Attachly (visor de PDF en ZIP para Gmail) — estilos de los elementos agregados a Gmail */
+
+.gzp-chip-btn,
+.gzp-card-btn,
+.gzp-fab {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #fff;
+  background: #c5221f;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gzp-chip-btn svg,
+.gzp-card-btn svg,
+.gzp-fab svg {
+  flex: none;
+  display: block;
+}
+
+.gzp-chip-btn:hover,
+.gzp-card-btn:hover,
+.gzp-fab:hover {
+  background: #a50e0e;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.35);
+}
+
+.gzp-chip-btn:focus-visible,
+.gzp-card-btn:focus-visible,
+.gzp-fab:focus-visible {
+  outline: 2px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+/* Lista de correos: junto al chip del adjunto */
+.gzp-chip-btn {
+  flex: none;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  margin: 0 6px 0 2px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  line-height: 24px;
+  vertical-align: middle;
+}
+
+/* Vista compacta: al inicio del resumen del correo */
+.gzp-chip-btn.gzp-row-btn {
+  height: 20px;
+  padding: 0 7px 0 5px;
+  margin: 0 6px 0 0;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 20px;
+  vertical-align: 1px;
+}
+
+.gzp-chip-btn.gzp-row-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Correo abierto: sobre la tarjeta del adjunto */
+.gzp-card-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 26px;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3);
+}
+
+/* Visor de adjuntos de Gmail */
+.gzp-fab {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 2147483646;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.gzp-pdf-option,
+.gzp-pdf-option * {
+  cursor: pointer !important;
+}
+
+.gzp-pdf-option:hover {
+  text-decoration: underline;
+}
+
+/* Capa del visor */
+#gzp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#gzp-overlay > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+}
+
+/* Avisos */
+.gzp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: min(560px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #202124;
+  color: #fff;
+  font: 14px/20px "Google Sans", Roboto, Arial, sans-serif;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.4s ease;
+}
+
+.gzp-toast-hide {
+  opacity: 0;
+}

@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Paquetes de la extensión y su clave privada
+*.crx
+*.pem
+*.zip
+
+# Configuración local de herramientas
+.claude/
+.vscode/
